@@ -447,7 +447,13 @@ fabricated CI investigation is included.
 
 ## CI strategy
 
-[Playwright API Tests](../.github/workflows/api-tests.yaml) runs:
+The workflow is currently **disabled**
+(`.github/workflows/api-tests.yaml.disabled`); it no longer runs on pull
+requests, pushes, a schedule, or via manual dispatch. To re-enable it, rename
+the file back to `api-tests.yaml`.
+
+[Playwright API Tests](../.github/workflows/api-tests.yaml.disabled) runs,
+when enabled:
 
 - PRs affecting this project/workflow/skills: regression (all checks).
 - Pushes affecting this project/workflow on main/master/development: smoke.
