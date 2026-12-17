@@ -50,19 +50,24 @@ npx playwright test --grep "@regression"
 `BASE_URL` can also be set in `.env`; it defaults to `https://demoqa.com`.
 Use a compatible application environment and matching DemoQA account credentials.
 
-The GitHub Actions workflow runs regression tests for pull requests targeting
+The GitHub Actions workflow is currently **disabled**
+(`.github/workflows/playwright.yaml.disabled`); it no longer runs on pull
+requests, on a schedule, or via manual dispatch. To re-enable it, rename the
+file back to `playwright.yaml`.
+
+When enabled, the workflow runs regression tests for pull requests targeting
 `main`, `master`, or `development`, and daily at **04:00 UTC** (23:00 fixed EST
 on the previous day, not daylight-saving Eastern time). Scheduled runs use the
 default branch; GitHub does not guarantee an exact start time.
 
-For an on-demand run, open **Actions > Playwright Tests > Run workflow**.
-Select the workflow branch, target URL, optional Git branch/tag/SHA to check out,
-test batch, and tag filter. The batch and tag filters are combined: selecting
-`profile` with `smoke`, for example, matches no tests and fails rather than
-silently passing. Choose `regression` or `all` for that batch.
-The workflow must exist on the default branch for manual and scheduled triggers
-to be available. Manual runs use the existing repository credential secrets;
-changing the URL does not switch credentials automatically.
+For an on-demand run (once re-enabled), open **Actions > Playwright Tests >
+Run workflow**. Select the workflow branch, target URL, optional Git
+branch/tag/SHA to check out, test batch, and tag filter. The batch and tag
+filters are combined: selecting `profile` with `smoke`, for example, matches
+no tests and fails rather than silently passing. Choose `regression` or `all`
+for that batch. The workflow must exist on the default branch for manual and
+scheduled triggers to be available. Manual runs use the existing repository
+credential secrets; changing the URL does not switch credentials automatically.
 
 Workflow runs are serialized because they mutate a shared account. GitHub
 concurrency may replace an older pending run with a newer one; it does not
